@@ -124,6 +124,7 @@ export const PRICING = {
 };
 
 export const EFFECTIVE_DATE = "15.05.2026";
+export const PRIVACY_EFFECTIVE_DATE = "05.12.2026";
 
 export const TERMS_TEXT = `Terms of Use
 Effective date: ${EFFECTIVE_DATE}
@@ -227,7 +228,7 @@ If you have questions about these Terms, contact:
 ${SUPPORT_EMAIL}`;
 
 export const PRIVACY_TEXT = `Privacy Policy
-Effective date: ${EFFECTIVE_DATE}
+Effective date: ${PRIVACY_EFFECTIVE_DATE}
 
 This Privacy Policy explains how Yuston ("the Service") handles information when you use the Service.
 
@@ -271,7 +272,7 @@ We use information to:
 - comply with legal obligations.
 
 3. AI Processing and Third-Party AI Providers
-To power Yuston (the AI tutor), generate dictionary cards, transcribe your voice, and read text aloud, the Service sends certain content to OpenAI, L.L.C. ("OpenAI"), a third-party AI provider, via OpenAI's API. Voice transcription uses OpenAI's Whisper service; spoken playback uses OpenAI's text-to-speech service.
+To power Yuston (the AI tutor), generate dictionary cards, transcribe your voice, and read text aloud, the Service sends certain content to OpenAI, L.L.C. ("OpenAI"), a third-party AI provider, via OpenAI's API. Voice transcription uses OpenAI's Whisper service. Spoken playback in Yuston's voice uses Google's Gemini API (see "Google" below); OpenAI's text-to-speech service reads other text aloud and is the fallback when Google is unavailable.
 
 What we send to OpenAI:
 - your chat messages and recent conversation history;
@@ -288,6 +289,10 @@ OpenAI's processing of this content: OpenAI processes content submitted through 
 
 We require that OpenAI provide equivalent or greater protection for your information than this Privacy Policy describes, as set out in OpenAI's API terms.
 
+Google (text-to-speech): To read text aloud in Yuston's voice, the Service sends that text to Google LLC ("Google") via the Gemini API. This is the text you ask Yuston to read aloud: his chat replies, words from your dictionary, and phrases from the app's stories. Only the text to be read aloud is sent; the request carries no account details such as your email address, user ID or profile. If Google is unavailable, the text is sent to OpenAI's text-to-speech service instead. The app asks for your consent to this before your own content is sent to Google.
+
+Google's processing of this content: we use the paid tier of the Gemini API. Under Google's Gemini API terms, content submitted through the paid API is not used to train Google's models. Google may retain API content for a limited period for abuse monitoring. For details, see Google's Privacy Policy at https://policies.google.com/privacy and the Gemini API Additional Terms of Service at https://ai.google.dev/gemini-api/terms.
+
 4. Sharing
 We do not sell your personal information.
 
@@ -295,6 +300,7 @@ We share limited information with service providers only where needed to operate
 
 These providers include:
 - OpenAI — AI processing for chat, dictionary card generation, voice transcription, and text-to-speech (see Section 3).
+- Google (Gemini API) — text-to-speech in Yuston's voice (see Section 3).
 - Supabase — authentication, database hosting, and serverless functions used to operate the Service.
 - Apple and Google — sign-in, push notifications, and in-app purchase / subscription processing on their respective platforms.
 - RevenueCat — subscription management.
@@ -309,7 +315,7 @@ Voice recordings transmitted to OpenAI for transcription are discarded after tra
 If you request account deletion, we will delete or de-identify your account data within a reasonable period, except where retention is required for legal, security, fraud-prevention, or legitimate operational reasons.
 
 6. Account Deletion
-You can request deletion of your account and associated data through the method described on our Delete Account page. Withdrawing AI consent or requesting account deletion will stop further data being sent to OpenAI from your account.
+You can request deletion of your account and associated data through the method described on our Delete Account page. Withdrawing AI consent or requesting account deletion will stop further data being sent to OpenAI and Google from your account.
 
 7. Children
 The Service is designed to be suitable for all ages. However, if local law requires parental or guardian consent for certain users, that consent must be obtained before use.
@@ -318,7 +324,7 @@ The Service is designed to be suitable for all ages. However, if local law requi
 We use reasonable technical and organizational measures to protect information. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.
 
 9. International Use
-Your information may be processed in countries other than your own, including the United States (where OpenAI and certain other providers operate), depending on the service providers and infrastructure used to operate the Service.
+Your information may be processed in countries other than your own, including the United States (where OpenAI, Google and certain other providers operate), depending on the service providers and infrastructure used to operate the Service.
 
 10. Your Rights
 Depending on where you live, you may have rights to access, correct, delete, or object to certain processing of your information, including the right to withdraw consent to AI processing. To make a request, contact us at ${SUPPORT_EMAIL}.
