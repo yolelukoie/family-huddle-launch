@@ -123,8 +123,31 @@ export const homeEn = {
     altExercise: "Grammar exercise card in a chat with Yuston",
     altReview: "Exercise results and Yuston’s review of the mistakes",
   },
+  story: {
+    eyebrow: "04 · Story",
+    title: "Learn while you follow Anna, Yuston and their dog",
+    subtitle:
+      "Our two coaches, Anna and Yuston, have a life of their own in the app. Story is a photo comic about how they moved in together with their dog, and you read it in the language you’re learning.",
+    cards: [
+      {
+        title: "Captions in the language you’re learning",
+        text: "Each scene is a few frames with short, simple captions. If you get stuck, one button switches the caption to your own language.",
+      },
+      {
+        title: "A new word goes straight to your dictionary",
+        text: "Long-press any word in a caption to see its translation and save it. From then on it comes back in your reviews with the rest of your words.",
+      },
+      {
+        title: "Games inside the story",
+        text: "Some scenes have a voice game. In the first one Yuston’s living room is empty, and every phrase you say out loud brings in a piece of furniture: the lamp, the sofa, Yuston’s favourite armchair. You can listen to each phrase before you say it.",
+      },
+    ],
+    note: "The first scene is moving day, when Yuston promised they’d be done in half a day. A new scene comes out every week.",
+    altStreet: "Anna, Yuston and their dog outside their new building on moving day",
+    altRoom: "Yuston’s living room after the voice game, fully furnished",
+  },
   workbook: {
-    eyebrow: "04 · Keep context",
+    eyebrow: "05 · Keep context",
     title: "Your learning — in one place",
     subtitle: "Not only words. Everything that turned out to be useful along the way.",
     items: [
@@ -364,8 +387,31 @@ export const homeHe: YlcHomeDict = {
     altExercise: "כרטיס של תרגיל דקדוק בצ׳אט עם יוסטון",
     altReview: "תוצאות התרגיל וההסבר של יוסטון על הטעויות",
   },
+  story: {
+    eyebrow: "04 · סיפור",
+    title: "לומדים תוך כדי שעוקבים אחרי אנה, יוסטון והכלב שלהם",
+    subtitle:
+      "למאמנים שלנו, אנה ויוסטון, יש חיים משלהם באפליקציה. \"סיפור\" הוא קומיקס בתמונות על התקופה שהם עברו לגור ביחד עם הכלב, וקוראים אותו בשפה שלומדים.",
+    cards: [
+      {
+        title: "כיתובים בשפה שלומדים",
+        text: "בכל סצנה יש כמה תמונות עם כיתובים קצרים ופשוטים. נתקעים? כפתור אחד מעביר את הכיתוב לשפת האם.",
+      },
+      {
+        title: "מילה חדשה ישר למילון",
+        text: "לחיצה ארוכה על מילה בכיתוב מראה את התרגום ומוסיפה אותה למילון. משם היא חוזרת בחזרות יחד עם כל שאר המילים.",
+      },
+      {
+        title: "משחקים בתוך הסיפור",
+        text: "בחלק מהסצנות יש משחק קולי. בסצנה הראשונה הסלון של יוסטון ריק, וכל משפט שאומרים בקול מכניס לחדר עוד רהיט: מנורה, ספה, הכורסה האהובה של יוסטון. אפשר לשמוע כל משפט לפני שאומרים אותו.",
+      },
+    ],
+    note: "הסצנה הראשונה היא על יום המעבר, כשיוסטון הבטיח שהם יסיימו תוך חצי יום. כל שבוע יוצאת סצנה חדשה.",
+    altStreet: "אנה, יוסטון והכלב שלהם ליד הבניין החדש ביום המעבר",
+    altRoom: "הסלון של יוסטון אחרי המשחק הקולי, עם כל הרהיטים",
+  },
   workbook: {
-    eyebrow: "04 · חומרי לימוד",
+    eyebrow: "05 · חומרי לימוד",
     title: "כל חומרי הלימוד שלך, במקום אחד",
     subtitle: "לא רק מילים. כל מה שעזר לך להבין.",
     items: ["קובצי PDF", "תמונות", "צילומי מסך", "הערות", "תרשימים", "חומרים מהמורה", "הסברים", "שיחות טובות עם ה־AI"],
@@ -579,8 +625,31 @@ export const homeRu: YlcHomeDict = {
     altExercise: "Карточка упражнения по грамматике в чате с Юстоном",
     altReview: "Итог упражнения и разбор ошибок от Юстона",
   },
+  story: {
+    eyebrow: "04 · История",
+    title: "Учитесь, пока следите за жизнью Анны, Юстона и их собаки",
+    subtitle:
+      "У наших коучей, Анны и Юстона, в приложении есть своя жизнь. В разделе «История» можно читать фотокомикс о том, как они съехались вместе с собакой, причём на том языке, который вы учите.",
+    cards: [
+      {
+        title: "Подписи на языке, который вы учите",
+        text: "В каждой сцене несколько кадров с короткими простыми подписями. Если застряли, одна кнопка переключает подпись на ваш родной язык.",
+      },
+      {
+        title: "Незнакомое слово сразу в словарь",
+        text: "Долгое нажатие на слово в подписи показывает перевод и добавляет слово в словарь. Дальше оно приходит на повторение вместе со всеми вашими словами.",
+      },
+      {
+        title: "Игры внутри истории",
+        text: "В некоторых сценах есть голосовая игра. В первой гостиная Юстона пустая, и каждая фраза, которую вы скажете вслух, ставит в неё новую вещь: лампу, диван, любимое кресло Юстона. Любую фразу можно сначала послушать.",
+      },
+    ],
+    note: "Первая сцена про день переезда, когда Юстон пообещал, что они управятся за полдня. Новая сцена выходит каждую неделю.",
+    altStreet: "Анна, Юстон и их собака у нового дома в день переезда",
+    altRoom: "Гостиная Юстона после голосовой игры, со всей мебелью",
+  },
   workbook: {
-    eyebrow: "04 · Сохраните контекст",
+    eyebrow: "05 · Сохраните контекст",
     title: "Все учебные материалы — в одном месте",
     subtitle: "Не только слова. Всё, что оказалось полезным в процессе обучения.",
     items: [

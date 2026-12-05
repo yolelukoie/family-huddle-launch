@@ -1,4 +1,4 @@
-import { Mic, Sparkles, Bell, MessagesSquare, FolderOpen, Check, ArrowRight, ListChecks } from "lucide-react";
+import { Mic, Sparkles, Bell, MessagesSquare, FolderOpen, Check, ArrowRight, ListChecks, BookOpen, Languages, Gamepad2 } from "lucide-react";
 import { useYlcLang } from "@/lib/yourlangcoach/i18n";
 import reviewDashboard from "@/assets/ylc-review-dashboard.jpeg";
 import reviewSettings from "@/assets/ylc-review-settings.jpeg";
@@ -10,6 +10,10 @@ import grammarExerciseHe from "@/assets/ylc-grammar-exercise-he.jpeg";
 import grammarReviewEn from "@/assets/ylc-grammar-review-en.jpeg";
 import grammarReviewRu from "@/assets/ylc-grammar-review-ru.jpeg";
 import grammarReviewHe from "@/assets/ylc-grammar-review-he.jpeg";
+import storyStreet from "@/assets/ylc-story-street.jpeg";
+import storyRoom from "@/assets/ylc-story-room.jpeg";
+
+const STORY_ICONS = [Languages, BookOpen, Gamepad2] as const;
 
 const GRAMMAR_SHOTS = {
   en: [grammarExerciseEn, grammarReviewEn],
@@ -322,6 +326,45 @@ const YLCStory = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Story: the photo comic about Anna, Yuston and their dog */}
+      <section className="py-20 md:py-24 border-t border-border">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="max-w-3xl mx-auto text-center">
+              <p className="ylc-eyebrow">{h.story.eyebrow}</p>
+              <h2 className="font-display font-semibold text-3xl md:text-4xl text-foreground mt-3 text-balance">
+                {h.story.title}
+              </h2>
+              <p className="text-[hsl(var(--ylc-ink-2))] mt-4 text-lg">{h.story.subtitle}</p>
+            </div>
+
+            <div className="mx-auto mt-9 max-w-xl">
+              <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 px-3 sm:px-5 py-5">
+                <img src={storyStreet} alt={h.story.altStreet} loading="lazy" className="w-full aspect-[4/5] object-cover -rotate-3 translate-y-5 rounded-xl border border-border shadow-xl motion-reduce:transform-none" />
+                <img src={storyRoom} alt={h.story.altRoom} loading="lazy" className="w-full aspect-[4/5] object-cover rotate-3 rounded-xl border border-border shadow-xl motion-reduce:transform-none" />
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4 mt-10">
+              {h.story.cards.map((card, i) => {
+                const Icon = STORY_ICONS[i] ?? BookOpen;
+                return (
+                  <div key={card.title} className="ylc-card rounded-2xl p-6">
+                    <div className="ylc-icon-wrap mb-4">
+                      <Icon className="w-5 h-5" strokeWidth={1.6} />
+                    </div>
+                    <h3 className="font-display font-semibold text-lg text-foreground mb-2">{card.title}</h3>
+                    <p className="text-sm text-[hsl(var(--ylc-ink-2))] leading-relaxed">{card.text}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-6 text-center text-primary font-medium text-balance">{h.story.note}</p>
           </div>
         </div>
       </section>
