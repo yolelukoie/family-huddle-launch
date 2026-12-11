@@ -43,6 +43,13 @@ export const PAGES = [
     title: 'Join the Teacher Partner Program | Yuston',
     description:
       'Lifetime Premium for you, one free month of Premium for every student. No payment, no commitment.',
+  },  {
+    // Google Play's Data safety form needs this URL to answer HTTP 200, not the SPA 404 fallback
+    path: '/yourlangcoach/delete-account',
+    url: `${SITE_URL}/yourlangcoach/delete-account`,
+    title: 'Delete your account | Yuston',
+    description:
+      'How to delete your Yuston account and which data is removed: profile, dictionary, workbook, practice history and settings.',
   },
 ];
 
