@@ -50,6 +50,19 @@ export const PAGES = [
     title: 'Delete your account | Yuston',
     description:
       'How to delete your Yuston account and which data is removed: profile, dictionary, workbook, practice history and settings.',
+    // Plain text for crawlers (Google Play checks this URL without JavaScript); React replaces it on mount
+    bodyHtml: [
+      '<main><h1>Delete your Yuston account</h1>',
+      '<p>Yuston is a language-learning app by Yana Sklyar. You can delete your account and its data at any time.</p>',
+      '<h2>How to delete your account</h2><ol>',
+      '<li>In the Yuston app: open Settings, tap Delete account and confirm.</li>',
+      '<li>Or on this page: sign in with your Yuston account, type DELETE and confirm.</li>',
+      '<li>Or email support@familyhuddletasks.com from the address of your account and ask us to delete it.</li></ol>',
+      '<h2>What is deleted</h2>',
+      '<p>Your profile (name, email), language profiles, dictionary entries, workbook materials and uploads, chats with the coaches, practice history and learning progress, notification preferences and settings. Deletion is permanent and you lose access immediately.</p>',
+      '<h2>What may be kept</h2>',
+      '<p>Records we must keep for legal, security or fraud-prevention reasons, such as purchase records held by Apple, Google and RevenueCat under their own policies. See the privacy policy: https://familyhuddletasks.com/yourlangcoach/privacy</p></main>',
+    ].join(''),
   },
 ];
 
@@ -108,6 +121,7 @@ export function transformHtml(template, page) {
 
   const block = lines.join('\n  ');
   html = html.replace('</head>', `  ${block}\n</head>`);
+  if (page.bodyHtml) html = html.replace('<div id="root"></div>', `<div id="root">${page.bodyHtml}</div>`);
   return html;
 }
 
