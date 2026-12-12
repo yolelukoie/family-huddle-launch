@@ -26,6 +26,7 @@ import YLCTeacherPartner from "./pages/yourlangcoach/TeacherPartner";
 import YLCTeacherPartnerJoin from "./pages/yourlangcoach/TeacherPartnerJoin";
 import YLCTeacherReferral from "./pages/yourlangcoach/TeacherReferral";
 import YLCTeacherStudentReferral from "./pages/yourlangcoach/TeacherStudentReferral";
+import YLCDiscountReferral from "./pages/yourlangcoach/DiscountReferral";
 
 const queryClient = new QueryClient();
 
@@ -60,6 +61,7 @@ const App = () => (
           <Route path="/yourlangcoach/tpp/join" element={<YLCTeacherPartnerJoin />} />
           <Route path="/yourlangcoach/teacher/:code" element={<YLCTeacherReferral />} />
           <Route path="/yourlangcoach/t/:code" element={<YLCTeacherStudentReferral />} />
+          <Route path="/yourlangcoach/d/:code" element={<YLCDiscountReferral />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

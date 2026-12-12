@@ -126,6 +126,17 @@ const en = {
     googlePlay: "Get it on Google Play",
     appStore: "Download on the App Store",
   },
+  discount: {
+    docTitle: "Yuston: 30% off your first 2 months",
+    eyebrow: "Your discount code",
+    title: "30% off your first 2 months of Premium",
+    text: "Download Yuston with the button below. The store shows you the discounted price before you pay.",
+    codeLabel: "Your code",
+    codeHint: "Already have Yuston? Settings → “Have a promo code?” → enter this code.",
+    appStore: "Get the discount in the App Store",
+    googlePlay: "Download on Google Play",
+    storeNote: "For new subscribers only. On a phone, this link opens the store by itself.",
+  },
   join: {
     back: "Back",
     eyebrow: "Teacher Partner Program",
@@ -303,6 +314,17 @@ const he: YlcDict = {
     googlePlay: "להורדה ב־Google Play",
     appStore: "להורדה ב־App Store",
   },
+  discount: {
+    docTitle: "Yuston: ‏30% הנחה לחודשיים הראשונים",
+    eyebrow: "קוד ההטבה שלך",
+    title: "‏30% הנחה לחודשיים הראשונים של Premium",
+    text: "מורידים את Yuston בכפתור למטה. החנות מציגה את המחיר המוזל לפני התשלום.",
+    codeLabel: "הקוד שלך",
+    codeHint: "Yuston כבר מותקנת? הגדרות ← „יש קוד הטבה?” ← מקלידים את הקוד.",
+    appStore: "להנחה ב-App Store",
+    googlePlay: "להורדה ב-Google Play",
+    storeNote: "למנויים חדשים בלבד. בטלפון הקישור פותח את החנות לבד.",
+  },
   join: {
     back: "חזרה",
     eyebrow: "תוכנית שותפות למורים",
@@ -478,6 +500,17 @@ const ru: YlcDict = {
     googlePlay: "Скачать в Google Play",
     appStore: "Скачать в App Store",
   },
+  discount: {
+    docTitle: "Yuston: −30% на первые 2 месяца",
+    eyebrow: "Ваш промокод",
+    title: "−30% на первые 2 месяца Premium",
+    text: "Скачайте Yuston по кнопке ниже. Стор покажет цену со скидкой до оплаты.",
+    codeLabel: "Ваш код",
+    codeHint: "Yuston уже установлен? Настройки → «Есть промокод?» → введите этот код.",
+    appStore: "Скидка в App Store",
+    googlePlay: "Скачать в Google Play",
+    storeNote: "Только для новых подписчиков. На телефоне эта ссылка сама откроет стор.",
+  },
   join: {
     back: "Назад",
     eyebrow: "Программа для преподавателей",
@@ -558,11 +591,12 @@ const YlcLangContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: en
 
 export const useYlcLang = () => useContext(YlcLangContext);
 
-export const YlcLangProvider = ({ children }: { children: ReactNode }) => {
+// defaultLang: the language when the visitor has not picked one yet (a stored choice always wins).
+export const YlcLangProvider = ({ children, defaultLang = "en" }: { children: ReactNode; defaultLang?: YlcLang }) => {
   const [lang, setLangState] = useState<YlcLang>(() => {
-    if (typeof window === "undefined") return "en";
+    if (typeof window === "undefined") return defaultLang;
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "he" || stored === "ru" || stored === "en" ? stored : "en";
+    return stored === "he" || stored === "ru" || stored === "en" ? stored : defaultLang;
   });
 
   const setLang = useCallback((next: YlcLang) => {
