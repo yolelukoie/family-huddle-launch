@@ -124,7 +124,7 @@ export const PRICING = {
 };
 
 export const EFFECTIVE_DATE = "15.05.2026";
-export const PRIVACY_EFFECTIVE_DATE = "05.12.2026";
+export const PRIVACY_EFFECTIVE_DATE = "30.12.2026";
 
 export const TERMS_TEXT = `Terms of Use
 Effective date: ${EFFECTIVE_DATE}
@@ -235,7 +235,7 @@ This Privacy Policy explains how Yuston ("the Service") handles information when
 The Service is owned and operated by Yana Sklyar, Tel Aviv, Israel ("we", "us", "our").
 
 1. Information We Collect
-We collect only the information needed to operate the Service.
+We collect only the information needed to operate the Service and to measure our advertising.
 
 This may include:
 
@@ -258,28 +258,33 @@ C. Content You Create in the App
 D. Technical and Service Data
 - basic app and device information needed to operate, secure, and improve the Service
 - logs, diagnostics, and performance data where applicable
+- advertising and device identifiers (on iPhone, the advertising identifier only if you allow tracking; on Android, the Google advertising ID) and your IP address
+- app events used to measure our advertising: installing and opening the app, creating an account, starting the free trial and buying a subscription
 
 We collect this information directly from you (when you sign up, complete onboarding, send messages, add words, record audio, or upload materials), automatically as part of normal app operation (logs, diagnostics), and from authentication providers when you sign in (e.g. Sign in with Apple).
 
 2. How We Use Information
 We use information to:
+
 - create and manage your account;
 - provide the Service;
 - save your learning progress and content;
 - power AI-assisted features and practice flows (see Section 3);
 - improve app functionality, reliability, and performance;
+- measure how well our advertising works and show our ads to people who may be interested in the Service;
 - respond to support requests;
 - comply with legal obligations.
 
 3. AI Processing and Third-Party AI Providers
-To power Yuston (the AI tutor), generate dictionary cards, transcribe your voice, and read text aloud, the Service sends certain content to OpenAI, L.L.C. ("OpenAI"), a third-party AI provider, via OpenAI's API. Voice transcription uses OpenAI's Whisper service. Spoken playback in Yuston's voice uses Google's Gemini API (see "Google" below); OpenAI's text-to-speech service reads other text aloud and is the fallback when Google is unavailable.
+To power Yuston and Anna (the AI tutors), generate dictionary cards, transcribe your voice, and read text aloud, the Service sends certain content to OpenAI, L.L.C. ("OpenAI"), a third-party AI provider, via OpenAI's API. Voice transcription uses OpenAI's Whisper service; spoken playback uses OpenAI's text-to-speech service, except where Google reads text aloud as described below.
 
 What we send to OpenAI:
+
 - your chat messages and recent conversation history;
-- your profile (name, target language, level, interests, goals) so Yuston can personalize replies;
+- your profile (name, target language, level, interests, goals) so the tutors can personalize replies;
 - words you add to your dictionary and grammar notes from previous chats;
 - voice recordings (transcribed and discarded — not used for training);
-- text you ask Yuston to read aloud.
+- text you ask Yuston or Anna to read aloud.
 
 What we do NOT send to OpenAI: your email address, your password, your payment information, or device identifiers.
 
@@ -289,50 +294,61 @@ OpenAI's processing of this content: OpenAI processes content submitted through 
 
 We require that OpenAI provide equivalent or greater protection for your information than this Privacy Policy describes, as set out in OpenAI's API terms.
 
-Google (text-to-speech): To read text aloud in Yuston's voice, the Service sends that text to Google LLC ("Google") via the Gemini API. This is the text you ask Yuston to read aloud: his chat replies, words from your dictionary, and phrases from the app's stories. Only the text to be read aloud is sent; the request carries no account details such as your email address, user ID or profile. If Google is unavailable, the text is sent to OpenAI's text-to-speech service instead. The app asks for your consent to this before your own content is sent to Google.
+Text-to-speech by Google: to read text aloud in Yuston's and Anna's voices, we send only that text to Google LLC (Google Cloud Vertex AI, processed in the EU). Google does not use it to train its models and does not store it, except briefly for abuse monitoring. If Google is unavailable, OpenAI reads the text instead. See https://policies.google.com/privacy.
 
-Google's processing of this content: we use the paid tier of the Gemini API. Under Google's Gemini API terms, content submitted through the paid API is not used to train Google's models. Google may retain API content for a limited period for abuse monitoring. For details, see Google's Privacy Policy at https://policies.google.com/privacy and the Gemini API Additional Terms of Service at https://ai.google.dev/gemini-api/terms.
+4. Advertising and Measurement
+We advertise the Service on Facebook and Instagram. To learn which ads bring people to the app, the app includes the Meta SDK, provided by Meta Platforms, Inc. and Meta Platforms Ireland Limited ("Meta").
 
-4. Sharing
-We do not sell your personal information.
+What Meta receives: that the app was installed or opened, that an account was created, that a free trial started, and that a subscription was bought, with its price, currency and product. Together with these events Meta receives technical data: device and app information, IP address, an identifier generated by the Meta SDK, a hashed account identifier and, where available, your device's advertising identifier. Subscription purchases are reported to Meta by RevenueCat, our subscription provider.
 
-We share limited information with service providers only where needed to operate the Service. Each provider is contractually required to protect your information at a standard equivalent to or greater than what this Privacy Policy describes, and to use it only for the purposes for which we engage them.
+What Meta never receives from us: your chats, voice recordings, dictionary words, workbook materials, name or email address.
+
+Your choice: on iPhone and iPad the app asks for permission before tracking. If you decline, the app works exactly the same, your advertising identifier is not shared, and RevenueCat does not report your purchase to Meta; the Meta SDK may still send the other app events above without the advertising identifier, for aggregated measurement. You can change this in Settings → Privacy & Security → Tracking. On Android you can delete or reset your advertising ID in the phone's Settings → Privacy → Ads.
+
+Meta also uses this data under its own policy: https://www.facebook.com/privacy/policy
+
+5. Sharing
+We do not sell your personal information for money. Sharing data with Meta for advertising may count as "sharing" or "targeted advertising" under some US state laws; you can opt out as described in "Advertising and Measurement" or by writing to us.
+
+We share limited information with service providers only where needed to operate the Service and to measure our advertising. Each provider is contractually required to protect your information. Except for Meta, which also uses the data as described in its own policy, providers may use it only for the purposes for which we engage them.
 
 These providers include:
+
 - OpenAI — AI processing for chat, dictionary card generation, voice transcription, and text-to-speech (see Section 3).
-- Google (Gemini API) — text-to-speech in Yuston's voice (see Section 3).
+- Google — text-to-speech in the tutors' voices (see Section 3).
 - Supabase — authentication, database hosting, and serverless functions used to operate the Service.
 - Apple and Google — sign-in, push notifications, and in-app purchase / subscription processing on their respective platforms.
 - RevenueCat — subscription management.
+- Meta — measuring and showing our advertising (see "Advertising and Measurement").
 
 We may also disclose information if required by law, to protect rights and safety, or in connection with a business transfer such as a merger, acquisition, or sale of assets.
 
-5. Data Retention
+6. Data Retention
 We keep information for as long as reasonably necessary to provide the Service, maintain your account, comply with legal obligations, resolve disputes, and enforce agreements.
 
 Voice recordings transmitted to OpenAI for transcription are discarded after transcription and are not retained by us in their original audio form.
 
 If you request account deletion, we will delete or de-identify your account data within a reasonable period, except where retention is required for legal, security, fraud-prevention, or legitimate operational reasons.
 
-6. Account Deletion
+7. Account Deletion
 You can request deletion of your account and associated data through the method described on our Delete Account page. Withdrawing AI consent or requesting account deletion will stop further data being sent to OpenAI and Google from your account.
 
-7. Children
+8. Children
 The Service is designed to be suitable for all ages. However, if local law requires parental or guardian consent for certain users, that consent must be obtained before use.
 
-8. Security
+9. Security
 We use reasonable technical and organizational measures to protect information. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.
 
-9. International Use
-Your information may be processed in countries other than your own, including the United States (where OpenAI, Google and certain other providers operate), depending on the service providers and infrastructure used to operate the Service.
+10. International Use
+Your information may be processed in countries other than your own, including the United States and the European Union, depending on the service providers and infrastructure used to operate the Service.
 
-10. Your Rights
+11. Your Rights
 Depending on where you live, you may have rights to access, correct, delete, or object to certain processing of your information, including the right to withdraw consent to AI processing. To make a request, contact us at ${SUPPORT_EMAIL}.
 
-11. Changes to This Policy
+12. Changes to This Policy
 We may update this Privacy Policy from time to time. The updated version will be posted with a revised effective date.
 
-12. Contact
+13. Contact
 If you have questions about this Privacy Policy, contact:
 
 ${SUPPORT_EMAIL}`;
