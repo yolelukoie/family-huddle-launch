@@ -303,7 +303,9 @@ What Meta receives: that the app was installed or opened, that an account was cr
 
 What Meta never receives from us: your chats, voice recordings, dictionary words, workbook materials, name or email address.
 
-Your choice: on iPhone and iPad the app asks for permission before tracking. If you decline, the app works exactly the same, your advertising identifier is not shared, and RevenueCat does not report your purchase to Meta; the Meta SDK may still send the other app events above without the advertising identifier, for aggregated measurement. You can change this in Settings → Privacy & Security → Tracking. On Android you can delete or reset your advertising ID in the phone's Settings → Privacy → Ads.
+Your choice: in the European Economic Area, the United Kingdom and Switzerland, on both iPhone and Android, the app first asks whether you agree to ad measurement. Until you agree, the Meta SDK stays off and nothing described in this section is sent to Meta. The app works the same whatever you answer, and you can change your answer at any time in Settings → AI & Data. If you withdraw your agreement, the app stops sending data to Meta from then on. We decide whether to ask by your device's region and time zone settings. On iPhone and iPad, Apple's own permission request appears only if you agree.
+
+Elsewhere, on iPhone and iPad the app asks for permission before tracking. If you decline Apple's request, the app works exactly the same, your advertising identifier is not shared, and RevenueCat does not report your purchase to Meta; the Meta SDK may still send the other app events above without the advertising identifier, for aggregated measurement. You can change this in Settings → Privacy & Security → Tracking. On Android you can delete or reset your advertising ID in the phone's Settings → Privacy → Ads.
 
 Meta also uses this data under its own policy: https://www.facebook.com/privacy/policy
 
