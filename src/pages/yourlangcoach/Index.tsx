@@ -8,7 +8,7 @@ import YLCFinalCta from "@/components/yourlangcoach/YLCFinalCta";
 import YLCFeatures from "@/components/yourlangcoach/YLCFeatures";
 import YLCPricing from "@/components/yourlangcoach/YLCPricing";
 import FamilyHuddlePromo from "@/components/yourlangcoach/FamilyHuddlePromo";
-import { YlcLangProvider, useYlcLang } from "@/lib/yourlangcoach/i18n";
+import { YlcLangProvider, browserYlcLang, useYlcLang } from "@/lib/yourlangcoach/i18n";
 
 const META_DESCRIPTION =
   "Yuston turns the words you meet in real life into language you can actually use: save a word in one tap, review it with spaced repetition, and practice it with AI.";
@@ -69,7 +69,7 @@ const YourLangCoachIndex = () => {
   }, []);
 
   return (
-    <YlcLangProvider>
+    <YlcLangProvider defaultLang={browserYlcLang()}>
       <YourLangCoachContent />
     </YlcLangProvider>
   );

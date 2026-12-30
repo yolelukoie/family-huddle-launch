@@ -591,12 +591,32 @@ const YlcLangContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: en
 
 export const useYlcLang = () => useContext(YlcLangContext);
 
-// defaultLang: the language when the visitor has not picked one yet (a stored choice always wins).
+const asYlcLang = (value: string | null | undefined): YlcLang | null =>
+  value === "en" || value === "he" || value === "ru" ? value : null;
+
+/** ?lang=ru|he|en from the address (ad and shared links); null when absent or unknown. */
+const urlLang = () => asYlcLang(new URLSearchParams(window.location.search).get("lang"));
+
+const storedLang = () => {
+  try {
+    return asYlcLang(window.localStorage.getItem(STORAGE_KEY));
+  } catch {
+    return null; // storage blocked, e.g. in an in-app browser
+  }
+};
+
+/** The browser's language when it is Russian or Hebrew, else English ("iw" is the old code for Hebrew). */
+export const browserYlcLang = (): YlcLang => {
+  const primary = (typeof navigator === "undefined" ? "" : navigator.language ?? "").toLowerCase().split("-")[0];
+  if (primary === "ru") return "ru";
+  return primary === "he" || primary === "iw" ? "he" : "en";
+};
+
+// Language order: ?lang= in the address, then the visitor's stored choice, then defaultLang.
 export const YlcLangProvider = ({ children, defaultLang = "en" }: { children: ReactNode; defaultLang?: YlcLang }) => {
   const [lang, setLangState] = useState<YlcLang>(() => {
     if (typeof window === "undefined") return defaultLang;
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "he" || stored === "ru" || stored === "en" ? stored : defaultLang;
+    return urlLang() ?? storedLang() ?? defaultLang;
   });
 
   const setLang = useCallback((next: YlcLang) => {
@@ -605,6 +625,12 @@ export const YlcLangProvider = ({ children, defaultLang = "en" }: { children: Re
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* ignore */
+    }
+    // The visitor's own pick replaces the link's language, so a reload keeps it
+    if (urlLang()) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("lang");
+      window.history.replaceState(window.history.state, "", url);
     }
   }, []);
 
