@@ -64,7 +64,7 @@ const en = {
       { title: "Flexible learning path", description: "Use the app for vocabulary, grammar, speaking, self-study, or all of them together." },
       { title: "Spaced repetition that reinforces memory", description: "Review timing is designed to help words come back before you forget them." },
       { title: "Your own content matters", description: "Your dictionary and workbook are built around the language you actually want to learn." },
-      { title: "Suitable for all ages", description: "Simple, calm, focused experience without social pressure or user-to-user interaction." },
+      { title: "For ages 16 and up", description: "Simple, calm, focused experience without social pressure or user-to-user interaction." },
     ],
   },
   pricing: {
@@ -252,7 +252,7 @@ const he: YlcDict = {
       { title: "מסלול למידה גמיש", description: "אוצר מילים, דקדוק, דיבור, לימוד עצמי — או הכול יחד." },
       { title: "חזרות מרווחות שמחזקות זיכרון", description: "תזמון החזרות נועד להחזיר מילים לפני שהן נשכחות." },
       { title: "התוכן שלך חשוב", description: "המילון וחוברת העבודה נבנים סביב השפה שאתה באמת רוצה ללמוד." },
-      { title: "מתאים לכל הגילאים", description: "חוויה פשוטה, רגועה וממוקדת, ללא לחץ חברתי וללא אינטראקציה בין משתמשים." },
+      { title: "מגיל 16 ומעלה", description: "חוויה פשוטה, רגועה וממוקדת, ללא לחץ חברתי וללא אינטראקציה בין משתמשים." },
     ],
   },
   pricing: {
@@ -438,7 +438,7 @@ const ru: YlcDict = {
       { title: "Гибкий путь обучения", description: "Лексика, грамматика, речь, самостоятельные занятия — или всё сразу." },
       { title: "Интервальные повторения для памяти", description: "Время повторений подобрано так, чтобы слова возвращались до того, как забудутся." },
       { title: "Ваш собственный контент важен", description: "Словарь и рабочая тетрадь строятся вокруг языка, который вы действительно учите." },
-      { title: "Подходит для любого возраста", description: "Простой, спокойный и сфокусированный опыт без социального давления и общения между пользователями." },
+      { title: "От 16 лет", description: "Простой, спокойный и сфокусированный опыт без социального давления и общения между пользователями." },
     ],
   },
   pricing: {

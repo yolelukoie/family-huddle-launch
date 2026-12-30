@@ -84,7 +84,7 @@ export const FEATURES = {
         "Your dictionary and workbook are built around the language you actually want to learn.",
     },
     {
-      title: "Suitable for all ages",
+      title: "For ages 16 and up",
       description:
         "Simple, calm, focused experience without social pressure or user-to-user interaction.",
     },
@@ -334,7 +334,7 @@ If you request account deletion, we will delete or de-identify your account data
 You can request deletion of your account and associated data through the method described on our Delete Account page. Withdrawing AI consent or requesting account deletion will stop further data being sent to OpenAI and Google from your account.
 
 8. Children
-The Service is designed to be suitable for all ages. However, if local law requires parental or guardian consent for certain users, that consent must be obtained before use.
+The Service is intended for people aged 16 and over. We do not knowingly collect information from anyone under 16.
 
 9. Security
 We use reasonable technical and organizational measures to protect information. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.
