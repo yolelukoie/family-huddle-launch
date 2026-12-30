@@ -33,13 +33,14 @@
     <p>Открываем магазин приложений… <a id="continue" href="/yourlangcoach?lang=ru">Продолжить</a></p>
     <script>
       // Plain store link for ads, no discount: /yourlangcoach/get/ (the discount link is /yourlangcoach/d/?c=CODE).
-      // A phone goes straight to its store, anything else to the Yuston page in Russian. Query parameters added by ad
-      // networks (fbclid, utm_*) are ignored. storeLink.test.ts keeps the addresses equal to content.ts.
+      // A phone goes straight to its store, anything else to the Yuston page: in Russian, or in the language of
+      // ?lang=en|he. Other query parameters (fbclid, utm_*) are ignored. storeLink.test.ts keeps the addresses equal to content.ts.
       // Never add /yourlangcoach/get/ to the app's universal links or App Links: the app would open instead of the store.
       (function () {
         var ua = navigator.userAgent || "";
         var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
-        var target = "/yourlangcoach?lang=ru";
+        var lang = new URLSearchParams(window.location.search).get("lang");
+        var target = "/yourlangcoach?lang=" + (lang === "en" || lang === "he" ? lang : "ru");
         if (ios) {
           target = "https://apps.apple.com/app/id6765670414";
         } else if (/Android/i.test(ua)) {

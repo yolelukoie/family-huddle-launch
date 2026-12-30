@@ -43,6 +43,19 @@ describe("static page public/yourlangcoach/get/index.html", () => {
     expect(run(search, UA.mac, 0)).toBe("/yourlangcoach?lang=ru");
   });
 
+  it.each([
+    ["?lang=en", "en"],
+    ["?fbclid=test&lang=he", "he"],
+    ["?lang=ru", "ru"],
+    ["?lang=xx", "ru"],
+    ["?lang=", "ru"],
+    ["?lang=//evil.example", "ru"],
+  ])("%s: a computer gets the site in %s, phones still get their store", (search, lang) => {
+    expect(run(search, UA.windows)).toBe(`/yourlangcoach?lang=${lang}`);
+    expect(run(search, UA.iphone)).toBe(IPHONE_URL);
+    expect(run(search, UA.android)).toBe(ANDROID_URL);
+  });
+
   it("has share tags without a discount, noindex and a fallback link", () => {
     expect(html).toMatch(/<title>[^<]*Yuston[^<]*<\/title>/);
     expect(html).toContain('property="og:title"');
