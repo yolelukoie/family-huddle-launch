@@ -8,7 +8,7 @@ export const homeEn = {
     downloadAndroid: "Download for Android",
     downloadIphone: "Download for iPhone",
     seeHow: "How it works",
-    note: "Your first 4 days: full access, no card needed.",
+    note: "Your first day: full access, no card needed.",
     cycle: {
       steps: ["Save a word", "it comes back on its own for review", "Yuston brings it up in conversation"],
       tail: "and again with the next one",
@@ -278,7 +278,7 @@ export const homeHe: YlcHomeDict = {
     downloadAndroid: "הורדה לאנדרואיד",
     downloadIphone: "הורדה לאייפון",
     seeHow: "איך זה עובד",
-    note: "4 ימים ראשונים בגישה מלאה, בלי להזין כרטיס אשראי.",
+    note: "גישה מלאה ביום הראשון, בלי להזין כרטיס אשראי.",
     cycle: {
       steps: ["שומרים מילה", "הטלפון מזכיר לך אותה", "יוסטון משלב אותה בשיחה"],
       tail: "וככה עם כל מילה חדשה",
@@ -510,7 +510,7 @@ export const homeRu: YlcHomeDict = {
     downloadAndroid: "Скачать для Android",
     downloadIphone: "Скачать для iPhone",
     seeHow: "Как это работает",
-    note: "Первые 4 дня полный доступ, карта не нужна.",
+    note: "Первый день полный доступ, карта не нужна.",
     cycle: {
       steps: ["Записываешь слово", "оно само напоминает о себе", "Юстон возвращает его тебе в разговоре"],
       tail: "и так с каждым новым словом",
