@@ -21,7 +21,7 @@ const YourLangCoachContent = () => {
 
   return (
     <div dir={dir} className="ylc-theme min-h-screen flex flex-col">
-      <YLCHeader />
+      <YLCHeader tabs />
       <main className="flex-1">
         <YLCHero />
         <YLCStory />

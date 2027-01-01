@@ -102,8 +102,10 @@ async function renderPages() {
     logLevel: 'warn',
     build: { ssr: 'src/lib/yourlangcoach/prerender.ts', outDir, emptyOutDir: true, copyPublicDir: false },
   });
-  const { renderLandingPages, renderArticlePages } = await import(pathToFileURL(join(outDir, 'prerender.js')).href);
-  const rendered = { landings: renderLandingPages(), articles: renderArticlePages() };
+  const { renderLandingPages, renderArticleListPages, renderArticlePages } = await import(
+    pathToFileURL(join(outDir, 'prerender.js')).href
+  );
+  const rendered = { landings: renderLandingPages(), articles: [...renderArticleListPages(), ...renderArticlePages()] };
   rmSync(outDir, { recursive: true, force: true });
   return rendered;
 }
@@ -130,13 +132,12 @@ export function withLandings(landings) {
   return [...pages, ...PAGES.filter((page) => page !== english)];
 }
 
-/** One page per article and language; prerender.ts supplies its hreflang links and structured data. */
+/** The article lists and one page per article and language; prerender.ts supplies their search data. */
 export function withArticles(articles) {
   return articles.map(({ html, ...article }) => ({
     ...article,
     url: `${SITE_URL}${article.path}`,
     imageAlt: article.title,
-    ogType: 'article',
     bodyHtml: prerendered(html),
   }));
 }

@@ -1,16 +1,16 @@
 import { useEffect } from "react";
 import { ensureYlcFonts } from "@/lib/yourlangcoach/fonts";
 import { Link } from "react-router-dom";
-import { ARTICLE_PAGES } from "@/lib/yourlangcoach/articles";
+import { findArticleListPath } from "@/lib/yourlangcoach/articles";
 import { SUPPORT_EMAIL } from "@/lib/yourlangcoach/content";
 import { useYlcLang } from "@/lib/yourlangcoach/i18n";
 import ylcLogo from "@/assets/yuston-icon.png";
 
-/** showArticles (the landing): links to the articles written in the language being shown. */
+/** showArticles (the landing): a link to the article list, where the language has articles. */
 const YLCFooter = ({ home = "/yourlangcoach", showArticles }: { home?: string; showArticles?: boolean }) => {
   const { t, lang } = useYlcLang();
   useEffect(ensureYlcFonts, []);
-  const articles = showArticles ? ARTICLE_PAGES.filter((page) => page.lang === lang) : [];
+  const articles = showArticles ? findArticleListPath(lang) : undefined;
 
   return (
     <footer className="ylc-footer border-t border-border mt-16">
@@ -63,20 +63,13 @@ const YLCFooter = ({ home = "/yourlangcoach", showArticles }: { home?: string; s
             >
               {t.footer.deleteAccount}
             </Link>
+            {articles && (
+              <Link to={articles} className="text-[hsl(var(--ylc-ink-2))] hover:text-foreground transition-colors">
+                {t.nav.articles}
+              </Link>
+            )}
           </nav>
         </div>
-
-        {articles.length > 0 && (
-          <ul className="mt-8 space-y-2 text-sm">
-            {articles.map((article) => (
-              <li key={article.path}>
-                <Link to={article.path} className="text-[hsl(var(--ylc-ink-2))] hover:text-foreground transition-colors">
-                  {article.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
 
         <div className="mt-10 pt-6 border-t border-border text-xs text-muted-foreground">
           © {new Date().getFullYear()} Family Huddle. {t.footer.rights}

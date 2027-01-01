@@ -1,7 +1,7 @@
 // Registry of the site's articles. One Markdown file per language per article, <slug>.<lang>.md, next to
-// this file; the routes, the static HTML, hreflang, the sitemap and the footer link all follow from here.
-// A language with no entry in `versions` has no page.
-import type { YlcLang } from "@/lib/yourlangcoach/i18n";
+// this file; the routes, the list pages, the static HTML, hreflang, the sitemap and the Articles tab all
+// follow from here. A language with no entry in `versions` has no page.
+import { ylcDict, type YlcLang } from "@/lib/yourlangcoach/i18n";
 import { landingPath } from "@/lib/yourlangcoach/landingMeta";
 import { parseMarkdown, plainText, type Block } from "./markdown";
 import howToLearnEn from "./how-to-learn-a-language.en.md?raw";
@@ -59,3 +59,30 @@ export const ARTICLE_PAGES: ArticlePage[] = ARTICLES.flatMap(({ slug, published,
 
 export const findArticlePage = (slug: string, lang: YlcLang) =>
   ARTICLE_PAGES.find((page) => page.slug === slug && page.lang === lang);
+
+export const newestFirst = <T extends { published: string }>(pages: T[]) =>
+  [...pages].sort((a, b) => b.published.localeCompare(a.published));
+
+export const articlesOf = (lang: YlcLang) => newestFirst(ARTICLE_PAGES.filter((page) => page.lang === lang));
+
+/** The languages that have articles, and so a list page and an Articles tab. */
+export const ARTICLE_LANGS = [...new Set(ARTICLE_PAGES.map((page) => page.lang))];
+
+export const articleListPath = (lang: YlcLang) => `${landingPath(lang)}/articles`;
+
+export const findArticleListPath = (lang: YlcLang) =>
+  ARTICLE_LANGS.includes(lang) ? articleListPath(lang) : undefined;
+
+/** The list page's title and description: the tab's label and the listed titles. */
+export const articleListMeta = (lang: YlcLang) => {
+  const label = ylcDict(lang).nav.articles;
+  return {
+    title: `${label} | Yuston`,
+    description: [label, ...articlesOf(lang).map((page) => page.title)].join(" · "),
+  };
+};
+
+export const formatArticleDate = (published: string, lang: YlcLang) =>
+  new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(published),
+  );

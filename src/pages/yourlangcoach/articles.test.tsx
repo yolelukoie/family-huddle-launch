@@ -2,15 +2,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import App from "@/App";
-import { ARTICLES, ARTICLE_PAGES, findArticlePage } from "@/lib/yourlangcoach/articles";
+import { ARTICLES, ARTICLE_LANGS, ARTICLE_PAGES, findArticlePage, newestFirst } from "@/lib/yourlangcoach/articles";
 import { faqFrom } from "@/lib/yourlangcoach/articles/markdown";
 import { ANDROID_URL, IPHONE_URL, SITE_URL } from "@/lib/yourlangcoach/content";
-import { articleAlternates, renderArticlePages, renderLandingPages } from "@/lib/yourlangcoach/prerender";
+import {
+  articleAlternates,
+  renderArticleListPages,
+  renderArticlePages,
+  renderLandingPages,
+} from "@/lib/yourlangcoach/prerender";
 import { buildSitemap, transformHtml, withArticles } from "../../../scripts/generate-social-pages.mjs";
 
 const SLUG = "how-to-learn-a-language";
 const PATHS = { ru: `/yourlangcoach/ru/articles/${SLUG}`, en: `/yourlangcoach/articles/${SLUG}` } as const;
 const LANDINGS = { ru: "/yourlangcoach/ru", en: "/yourlangcoach" } as const;
+const LISTS = { ru: "/yourlangcoach/ru/articles", en: "/yourlangcoach/articles" } as const;
+const LABELS = { ru: "Статьи", en: "Articles" } as const;
 const LANGS = ["ru", "en"] as const;
 const source = (lang: "ru" | "en") => ARTICLES[0].versions[lang]!;
 const title = (lang: "ru" | "en") => findArticlePage(SLUG, lang)!.title;
@@ -37,7 +44,6 @@ const open = (url: string) => {
   return render(<App />);
 };
 const pick = (label: string) => fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: label }));
-const footerLink = (name: string) => within(screen.getByRole("contentinfo")).queryByRole("link", { name });
 const canonical = (doc: Document) => doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
 
 beforeEach(() => {
@@ -163,20 +169,98 @@ describe("on the site", () => {
     expect(window.localStorage.getItem("ylc-lang")).toBe("he");
   });
 
-  it.each(LANGS)("the %s landing's footer links to the article in its language, in the static HTML too", (lang) => {
-    const landing = renderLandingPages().find((page) => page.lang === lang)!;
-    const links = parse(landing.html).querySelectorAll('footer a[href*="/articles/"]');
-    expect(Array.from(links, (a) => [a.getAttribute("href"), a.textContent])).toEqual([[PATHS[lang], title(lang)]]);
-    window.localStorage.setItem("ylc-lang", lang);
-    open(LANDINGS[lang]);
-    fireEvent.click(footerLink(title(lang))!);
-    expect(window.location.pathname).toBe(PATHS[lang]);
-    expect(document.title).toBe(title(lang));
+  it.each(LANGS)("the %s landing has the Articles tab and footer link, in the static HTML too", (lang) => {
+    const landing = parse(renderLandingPages().find((page) => page.lang === lang)!.html);
+    // Last in the header's links: the wide screen's, then the phone's row under the bar
+    const navs = [landing.querySelector("header nav")!, landing.querySelector("header + nav")!];
+    for (const nav of navs) {
+      const last = nav.querySelector("a:last-child")!;
+      expect([last.getAttribute("href"), last.textContent]).toEqual([LISTS[lang], LABELS[lang]]);
+    }
+    const footer = landing.querySelectorAll('footer a[href*="/articles"]');
+    expect(Array.from(footer, (a) => [a.getAttribute("href"), a.textContent])).toEqual([[LISTS[lang], LABELS[lang]]]);
   });
 
-  it("the Hebrew landing has no article link, and there is no Hebrew address", () => {
-    open("/yourlangcoach/he");
-    expect(screen.getByRole("contentinfo").querySelector('a[href*="/articles/"]')).toBeNull();
-    expect(ARTICLE_PAGES.map((page) => page.path)).toEqual([PATHS.ru, PATHS.en]);
+  it.each(LANGS)("from the %s landing: tab, list, article and back", (lang) => {
+    window.localStorage.setItem("ylc-lang", lang);
+    open(LANDINGS[lang]);
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("link", { name: LABELS[lang] }));
+    expect(window.location.pathname).toBe(LISTS[lang]);
+    expect(document.title).toBe(`${LABELS[lang]} | Yuston`);
+    fireEvent.click(screen.getByRole("link", { name: title(lang) }));
+    expect(window.location.pathname).toBe(PATHS[lang]);
+    expect(document.title).toBe(title(lang));
+    fireEvent.click(within(screen.getByRole("main")).getByRole("link", { name: LABELS[lang] }));
+    expect(window.location.pathname).toBe(LISTS[lang]);
   });
+
+  it("the switcher moves between the two lists; Hebrew goes to the Hebrew landing", () => {
+    open(`${LISTS.ru}?utm_source=fb`);
+    pick("English");
+    expect(window.location.pathname + window.location.search).toBe(`${LISTS.en}?utm_source=fb`);
+    expect(document.querySelector("h1")!.textContent).toBe("Articles");
+    expect(canonical(document)).toBe(`${SITE_URL}${LISTS.en}`);
+    pick("Русский");
+    expect(window.location.pathname).toBe(LISTS.ru);
+    expect(document.querySelector("h1")!.textContent).toBe("Статьи");
+    pick("עברית");
+    expect(window.location.pathname).toBe("/yourlangcoach/he");
+  });
+
+  it("Hebrew has no tab, no footer link and no article addresses", () => {
+    open("/yourlangcoach/he");
+    expect(document.querySelector('a[href*="/articles"]')).toBeNull();
+    expect(document.querySelector("header + nav")).toBeNull();
+    expect(ARTICLE_PAGES.map((page) => page.path)).toEqual([PATHS.ru, PATHS.en]);
+    expect(ARTICLE_LANGS).toEqual(["ru", "en"]);
+  });
+
+  it("legal pages keep the header without the tab", () => {
+    open("/yourlangcoach/terms");
+    expect(within(screen.getByRole("banner")).queryByRole("link", { name: "Articles" })).toBeNull();
+  });
+});
+
+describe.each(LANGS)("static HTML of the %s article list", (lang) => {
+  const pages = withArticles(renderArticleListPages());
+  const doc = parse(transformHtml(TEMPLATE, pages.find((page) => page.path === LISTS[lang])!));
+  const body = doc.querySelector("#ylc-prerender main")!;
+  const head = (selector: string) => doc.querySelector(selector)?.getAttribute("content");
+
+  it("lists the language's articles with date and summary", () => {
+    expect(body.querySelector("h1")!.textContent).toBe(LABELS[lang]);
+    const items = Array.from(body.querySelectorAll("li"), (li) => [
+      li.querySelector("h2 a")!.getAttribute("href"),
+      li.querySelector("h2 a")!.textContent,
+      li.querySelector("time")!.getAttribute("datetime"),
+      li.querySelector("p:last-child")!.textContent,
+    ]);
+    expect(items).toEqual([[PATHS[lang], title(lang), "2027-01-01", source(lang).description]]);
+  });
+
+  it("has the title, description, canonical, language and hreflang", () => {
+    expect(doc.title).toBe(`${LABELS[lang]} | Yuston`);
+    expect(head('meta[name="description"]')).toBe(`${LABELS[lang]} · ${title(lang)}`);
+    expect(canonical(doc)).toBe(`${SITE_URL}${LISTS[lang]}`);
+    expect(head('meta[property="og:type"]')).toBe("website");
+    expect(doc.documentElement.lang).toBe(lang);
+    expect(
+      Array.from(doc.querySelectorAll('link[rel="alternate"]'), (l) => [l.getAttribute("hreflang"), l.getAttribute("href")]),
+    ).toEqual([
+      ["ru", `${SITE_URL}${LISTS.ru}`],
+      ["en", `${SITE_URL}${LISTS.en}`],
+      ["x-default", `${SITE_URL}${LISTS.en}`],
+    ]);
+  });
+
+  it("is the same text React shows", () => {
+    const staticText = doc.querySelector("#ylc-prerender .ylc-theme")!.textContent;
+    open(LISTS[lang]);
+    expect(document.querySelector(".ylc-theme")!.textContent).toBe(staticText);
+  });
+});
+
+it("the list is newest first", () => {
+  const dates = ["2027-01-01", "2027-03-05", "2027-02-10"].map((published) => ({ published }));
+  expect(newestFirst(dates).map((page) => page.published)).toEqual(["2027-03-05", "2027-02-10", "2027-01-01"]);
 });
