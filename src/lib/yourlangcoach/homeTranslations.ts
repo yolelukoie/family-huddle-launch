@@ -270,7 +270,7 @@ export type YlcHomeDict = typeof homeEn;
 
 export const homeHe: YlcHomeDict = {
   hero: {
-    titleA: "Yuston עוזר לך לקלוט את האנגלית שמסביבך, ",
+    titleA: "Yuston עוזר לך לקלוט את השפה שמסביבך, ",
     titleB: "כמעט בלי מאמץ",
     titleC: ".",
     subtitle:
