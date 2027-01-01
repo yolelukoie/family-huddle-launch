@@ -18,7 +18,7 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: "how-to-learn-a-language",
-    published: "2027-01-02",
+    published: "2027-01-01",
     versions: {
       ru: {
         markdown: howToLearnRu,

@@ -69,7 +69,7 @@ describe.each(LANGS)("static HTML of the %s article", (lang) => {
     expect(body.querySelectorAll("h2").length).toBeGreaterThan(3);
     expect(body.querySelectorAll('thead th[scope="col"]')).toHaveLength(3);
     expect(body.querySelectorAll('tbody th[scope="row"]')).toHaveLength(5);
-    expect(doc.querySelector("time")!.getAttribute("datetime")).toBe("2027-01-02");
+    expect(doc.querySelector("time")!.getAttribute("datetime")).toBe("2027-01-01");
     const links = Array.from(doc.querySelectorAll("main a.ylc-btn"), (a) => a.getAttribute("href"));
     expect(links).toEqual([ANDROID_URL, IPHONE_URL]);
     // Section links lead to the landing of the same language
@@ -103,7 +103,7 @@ describe.each(LANGS)("static HTML of the %s article", (lang) => {
       "@type": "Article",
       headline: doc.title,
       inLanguage: lang,
-      datePublished: "2027-01-02",
+      datePublished: "2027-01-01",
       author: { "@type": "Person", name: lang === "ru" ? "Яна" : "Yana" },
       publisher: { "@type": "Organization", name: "Yuston" },
     });
