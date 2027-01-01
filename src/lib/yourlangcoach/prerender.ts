@@ -13,15 +13,16 @@ import {
   ARTICLE_PAGES,
   articleListMeta,
   articleListPath,
-  type ArticlePage,
+  articlesOf,
 } from "@/lib/yourlangcoach/articles";
-import { faqFrom } from "@/lib/yourlangcoach/articles/markdown";
 import { SITE_URL } from "@/lib/yourlangcoach/content";
 import { YLC_LANGS, type YlcLang } from "@/lib/yourlangcoach/i18n";
 import { landingMeta, landingPath } from "@/lib/yourlangcoach/landingMeta";
-
-// First name only
-const AUTHOR: Record<YlcLang, string> = { en: "Yana", ru: "Яна", he: "יאנה" };
+import {
+  articleListStructuredData,
+  articleStructuredData,
+  landingStructuredData,
+} from "@/lib/yourlangcoach/structuredData";
 
 /** hreflang links between the languages an article exists in; x-default once there is an English one. */
 export const articleAlternates = (versions: { lang: YlcLang; path: string }[]) => {
@@ -29,38 +30,6 @@ export const articleAlternates = (versions: { lang: YlcLang; path: string }[]) =
   return [
     ...versions.map(({ lang, path }) => ({ hreflang: lang as string, href: `${SITE_URL}${path}` })),
     ...(english && versions.length > 1 ? [{ hreflang: "x-default", href: `${SITE_URL}${english.path}` }] : []),
-  ];
-};
-
-const structuredData = ({ lang, path, title, description, published, blocks }: ArticlePage) => {
-  const faq = faqFrom(blocks);
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: title,
-      description,
-      inLanguage: lang,
-      datePublished: published,
-      author: { "@type": "Person", name: AUTHOR[lang] },
-      publisher: { "@type": "Organization", name: "Yuston", url: `${SITE_URL}/yourlangcoach` },
-      image: `${SITE_URL}/yourlangcoach/og-image.png`,
-      mainEntityOfPage: `${SITE_URL}${path}`,
-    },
-    ...(faq.length === 0
-      ? []
-      : [
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            inLanguage: lang,
-            mainEntity: faq.map(({ question, answer }) => ({
-              "@type": "Question",
-              name: question,
-              acceptedAnswer: { "@type": "Answer", text: answer },
-            })),
-          },
-        ]),
   ];
 };
 
@@ -74,6 +43,7 @@ export const renderArticleListPages = () => {
     path,
     ...articleListMeta(lang),
     alternates: articleAlternates(lists),
+    jsonLd: articleListStructuredData(articlesOf(lang)),
     html: renderToStaticMarkup(
       createElement(StaticRouter, { location: path }, createElement(YourLangCoachArticles, { lang })),
     ),
@@ -90,7 +60,7 @@ export const renderArticlePages = () =>
     published: page.published,
     ogType: "article",
     alternates: articleAlternates(ARTICLE_PAGES.filter((other) => other.slug === page.slug)),
-    jsonLd: structuredData(page),
+    jsonLd: articleStructuredData(page),
     html: renderToStaticMarkup(
       createElement(
         StaticRouter,
@@ -106,6 +76,8 @@ export const renderLandingPages = () =>
     dir,
     path: landingPath(code),
     ...(code === "en" ? {} : landingMeta(code)),
+    // The build passes the page's own meta description
+    structuredData: (description: string) => landingStructuredData(code, description),
     html: renderToStaticMarkup(
       createElement(StaticRouter, { location: landingPath(code) }, createElement(YourLangCoachIndex, { pathLang: code })),
     ),

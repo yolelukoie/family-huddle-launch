@@ -122,13 +122,10 @@ export function withLandings(landings) {
     ...landings.map(({ lang, path }) => ({ hreflang: lang, href: `${SITE_URL}${path}` })),
     { hreflang: 'x-default', href: english.url },
   ];
-  const pages = landings.map(({ lang, dir, path, title, description, html }) => ({
-    ...(lang === 'en' ? english : { path, url: `${SITE_URL}${path}`, title, description, imageAlt: title }),
-    lang,
-    dir,
-    alternates,
-    bodyHtml: prerendered(html),
-  }));
+  const pages = landings.map(({ lang, dir, path, title, description, html, structuredData }) => {
+    const page = lang === 'en' ? english : { path, url: `${SITE_URL}${path}`, title, description, imageAlt: title };
+    return { ...page, lang, dir, alternates, jsonLd: structuredData(page.description), bodyHtml: prerendered(html) };
+  });
   return [...pages, ...PAGES.filter((page) => page !== english)];
 }
 
