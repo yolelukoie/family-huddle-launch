@@ -1,6 +1,6 @@
 // scripts/generate-social-pages.mjs
-// Post-build: generates social-preview HTML pages under dist/ for Yuston routes, the text of the landing
-// in each language and of the articles, and sitemap.xml.
+// Post-build: generates social-preview HTML pages under dist/ for Yuston routes, redirects from the old
+// addresses of the landing and the articles to yuston.app, and sitemap.xml.
 // Run automatically via the "build" npm script; can also be re-run standalone.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
@@ -16,27 +16,38 @@ const SITE_URL = 'https://familyhuddletasks.com';
 const OG_IMAGE = `${SITE_URL}/yourlangcoach/og-image.png`;
 const OG_LOCALES = { en: 'en_US', ru: 'ru_RU', he: 'he_IL' };
 
+/** The landing and the articles moved to their own address; these pages only lead there. */
+export const YUSTON_URL = 'https://yuston.app';
+const MOVED = ['', '/ru', '/he', '/articles', '/ru/articles', '/articles/how-to-learn-a-language', '/ru/articles/how-to-learn-a-language'];
+export const movedPages = () =>
+  MOVED.map((path) => ({ path: `/yourlangcoach${path}`, to: `${YUSTON_URL}${path || '/'}` }));
+
+/** An instant redirect, which Google counts as permanent. The script keeps the query and the section. */
+export const redirectHtml = (to) => `<!doctype html>
+<html lang="en">
+<head>
+  ${MARKER}
+  <meta charset="utf-8" />
+  <title>Yuston</title>
+  <link rel="canonical" href="${to}" />
+  <script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0; url=${to}" />
+</head>
+<body><p><a href="${to}">${to}</a></p></body>
+</html>
+`;
+
 /** Public pages only: no sign-in, referral or discount addresses. */
 export const SITEMAP_PATHS = [
   '/',
   '/privacy',
   '/terms',
-  '/yourlangcoach',
-  '/yourlangcoach/ru',
-  '/yourlangcoach/he',
   '/yourlangcoach/privacy',
   '/yourlangcoach/terms',
   '/yourlangcoach/tpp',
 ];
 
 export const PAGES = [
-  {
-    path: '/yourlangcoach',
-    url: `${SITE_URL}/yourlangcoach`,
-    title: 'Yuston — Learn words. Use them in conversation.',
-    description:
-      'Yuston helps you remember words from everyday life and use them in conversation, with a personal dictionary, spaced repetition and AI practice.',
-  },
   {
     path: '/yourlangcoach/tpp',
     url: `${SITE_URL}/yourlangcoach/tpp`,
@@ -90,60 +101,11 @@ function escHtml(s) {
     .replace(/>/g, '&gt;');
 }
 
-/**
- * Render the landing in each language and the articles with the app's own components
- * (src/lib/yourlangcoach/prerender.ts), bundled for Node by Vite so the image addresses match the site build.
- */
-async function renderPages() {
-  const { build } = await import('vite');
-  const outDir = join(ROOT, 'dist-ssr');
-  await build({
-    root: ROOT,
-    logLevel: 'warn',
-    build: { ssr: 'src/lib/yourlangcoach/prerender.ts', outDir, emptyOutDir: true, copyPublicDir: false },
-  });
-  const { renderLandingPages, renderArticleListPages, renderArticlePages } = await import(
-    pathToFileURL(join(outDir, 'prerender.js')).href
-  );
-  const rendered = { landings: renderLandingPages(), articles: [...renderArticleListPages(), ...renderArticlePages()] };
-  rmSync(outDir, { recursive: true, force: true });
-  return rendered;
-}
-
-// The same text React shows. Crawlers without JavaScript read it; for people it stays hidden until
-// React replaces it, so nobody sees the wrong language or the wrong store button first.
-const prerendered = (html) =>
-  `<div id="ylc-prerender">${html}</div><script>document.getElementById('ylc-prerender').hidden=true</script>`;
-
-/** PAGES plus the landing's languages: their text, <html lang/dir> and hreflang links to each other. */
-export function withLandings(landings) {
-  const english = PAGES.find((page) => page.path === '/yourlangcoach');
-  const alternates = [
-    ...landings.map(({ lang, path }) => ({ hreflang: lang, href: `${SITE_URL}${path}` })),
-    { hreflang: 'x-default', href: english.url },
-  ];
-  const pages = landings.map(({ lang, dir, path, title, description, html, structuredData }) => {
-    const page = lang === 'en' ? english : { path, url: `${SITE_URL}${path}`, title, description, imageAlt: title };
-    return { ...page, lang, dir, alternates, jsonLd: structuredData(page.description), bodyHtml: prerendered(html) };
-  });
-  return [...pages, ...PAGES.filter((page) => page !== english)];
-}
-
-/** The article lists and one page per article and language; prerender.ts supplies their search data. */
-export function withArticles(articles) {
-  return articles.map(({ html, ...article }) => ({
-    ...article,
-    url: `${SITE_URL}${article.path}`,
-    imageAlt: article.title,
-    bodyHtml: prerendered(html),
-  }));
-}
-
-export function buildSitemap(articlePaths = []) {
+export function buildSitemap() {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...[...SITEMAP_PATHS, ...articlePaths].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
+    ...SITEMAP_PATHS.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
     '</urlset>',
     '',
   ].join('\n');
@@ -287,7 +249,7 @@ function verify(filePath) {
   return ok;
 }
 
-async function main() {
+function main() {
   const templatePath = join(DIST, 'index.html');
   if (!existsSync(templatePath)) {
     console.error(
@@ -300,10 +262,13 @@ async function main() {
   const writtenFiles = [];
   let failed = false;
 
-  const { landings, articles } = await renderPages();
-  const sitemapPaths = [...SITEMAP_PATHS, ...articles.map((article) => article.path)];
+  for (const { path, to } of movedPages()) {
+    for (const target of [join(DIST, `${path}.html`), join(DIST, path, 'index.html')]) {
+      if (!writeFile(target, redirectHtml(to))) failed = true;
+    }
+  }
 
-  for (const page of [...withLandings(landings), ...withArticles(articles)]) {
+  for (const page of PAGES) {
     const generated = transformHtml(template, page);
     if (page.bodyHtml && !generated.includes(page.bodyHtml)) {
       console.error(`[generate-social-pages] FAIL: page text not inserted for ${page.path}`);
@@ -330,9 +295,9 @@ async function main() {
     }
   }
 
-  writeFileSync(join(DIST, 'sitemap.xml'), buildSitemap(articles.map((article) => article.path)), 'utf8');
+  writeFileSync(join(DIST, 'sitemap.xml'), buildSitemap(), 'utf8');
   console.log('[generate-social-pages] wrote sitemap.xml');
-  for (const path of sitemapPaths) {
+  for (const path of SITEMAP_PATHS) {
     if (!existsSync(join(DIST, path === '/' ? 'index.html' : `${path}.html`))) {
       console.error(`[generate-social-pages] FAIL: sitemap lists ${path}, but dist has no page for it`);
       failed = true;

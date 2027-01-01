@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import { ensureYlcFonts } from "@/lib/yourlangcoach/fonts";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import { findArticleListPath } from "@/lib/yourlangcoach/articles";
-import { ANDROID_URL, IPHONE_URL } from "@/lib/yourlangcoach/content";
+import { ANDROID_URL, IPHONE_URL, YUSTON_URL } from "@/lib/yourlangcoach/content";
 import { useYlcLang } from "@/lib/yourlangcoach/i18n";
 import { visitorStoreUrl } from "@/lib/yourlangcoach/visitorStore";
 import LanguageSwitcher from "@/components/yourlangcoach/LanguageSwitcher";
@@ -16,37 +15,23 @@ import {
 } from "@/components/ui/dropdown-menu";
 import ylcLogo from "@/assets/yuston-icon.png";
 
-/**
- * landing: set on pages other than the landing, so the logo and the section links lead to it.
- * tabs: the landing and the article pages; adds the Articles tab, where the language has articles.
- */
-const YLCHeader = ({ landing, tabs }: { landing?: string; tabs?: boolean }) => {
-  const { t, lang } = useYlcLang();
-  const { pathname } = useLocation();
+/** Header of the legal pages: the logo and the section links lead to the landing at yuston.app. */
+const YLCHeader = () => {
+  const { t } = useYlcLang();
   useEffect(ensureYlcFonts, []);
   const storeUrl = visitorStoreUrl();
-  const articles = tabs ? findArticleListPath(lang) : undefined;
 
   const links = (
     <>
-      <a href={`${landing ?? ""}#how-it-works`} className="py-1 hover:text-foreground transition-colors">
+      <a href={`${YUSTON_URL}/#how-it-works`} className="py-1 hover:text-foreground transition-colors">
         {t.nav.howItWorks}
       </a>
-      <a href={`${landing ?? ""}#features`} className="py-1 hover:text-foreground transition-colors">
+      <a href={`${YUSTON_URL}/#features`} className="py-1 hover:text-foreground transition-colors">
         {t.nav.features}
       </a>
-      <a href={`${landing ?? ""}#pricing`} className="py-1 hover:text-foreground transition-colors">
+      <a href={`${YUSTON_URL}/#pricing`} className="py-1 hover:text-foreground transition-colors">
         {t.nav.pricing}
       </a>
-      {articles && (
-        <Link
-          to={articles}
-          aria-current={pathname === articles ? "page" : undefined}
-          className={`py-1 hover:text-foreground transition-colors ${pathname === articles ? "text-foreground font-medium" : ""}`}
-        >
-          {t.nav.articles}
-        </Link>
-      )}
     </>
   );
 
@@ -54,7 +39,7 @@ const YLCHeader = ({ landing, tabs }: { landing?: string; tabs?: boolean }) => {
     <>
     <header className="ylc-header sticky top-0 z-50 backdrop-blur-md">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-        <Link to={landing ?? "/yourlangcoach"} className="flex shrink-0 items-center gap-2 sm:gap-3 group">
+        <Link to="/yourlangcoach" className="flex shrink-0 items-center gap-2 sm:gap-3 group">
           <img
             src={ylcLogo}
             alt="Yuston logo"
@@ -65,8 +50,7 @@ const YLCHeader = ({ landing, tabs }: { landing?: string; tabs?: boolean }) => {
           </span>
         </Link>
 
-        {/* With the fourth link the bar has no room below lg: the links move to the row under it */}
-        <nav className={`hidden ${articles ? "lg:flex" : "md:flex"} items-center gap-8 text-sm text-muted-foreground`}>
+        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
           {links}
         </nav>
 
@@ -119,12 +103,6 @@ const YLCHeader = ({ landing, tabs }: { landing?: string; tabs?: boolean }) => {
         </div>
       </div>
     </header>
-    {/* Phones and tablets: the same links under the bar. Not sticky, so anchors still clear a header of one height */}
-    {articles && (
-      <nav className="lg:hidden flex flex-wrap justify-center gap-x-3 min-[360px]:gap-x-4 px-2 py-1 border-b border-border text-xs min-[360px]:text-[13px] text-muted-foreground">
-        {links}
-      </nav>
-    )}
     </>
   );
 };

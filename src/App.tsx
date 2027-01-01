@@ -13,7 +13,6 @@ import AuthCallback from "./pages/AuthCallback";
 import ResetPassword from "./pages/ResetPassword";
 import AppLinkTest from "./pages/AppLinkTest";
 import NotFound from "./pages/NotFound";
-import YLCIndex from "./pages/yourlangcoach/Index";
 import YLCTerms from "./pages/yourlangcoach/Terms";
 import YLCPrivacy from "./pages/yourlangcoach/Privacy";
 import YLCRefund from "./pages/yourlangcoach/Refund";
@@ -27,9 +26,7 @@ import YLCTeacherPartnerJoin from "./pages/yourlangcoach/TeacherPartnerJoin";
 import YLCTeacherReferral from "./pages/yourlangcoach/TeacherReferral";
 import YLCTeacherStudentReferral from "./pages/yourlangcoach/TeacherStudentReferral";
 import YLCDiscountReferral from "./pages/yourlangcoach/DiscountReferral";
-import YLCArticle from "./pages/yourlangcoach/Article";
-import YLCArticles from "./pages/yourlangcoach/Articles";
-import { ARTICLE_LANGS, ARTICLE_PAGES, articleListPath } from "./lib/yourlangcoach/articles";
+import MovedToYuston from "./pages/yourlangcoach/MovedToYuston";
 
 const queryClient = new QueryClient();
 
@@ -49,14 +46,8 @@ const App = () => (
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/auth/reset" element={<ResetPassword />} />
           <Route path="/auth/app-link-test" element={<AppLinkTest />} />
-          <Route path="/yourlangcoach" element={<YLCIndex />} />
-          <Route path="/yourlangcoach/ru" element={<YLCIndex pathLang="ru" />} />
-          <Route path="/yourlangcoach/he" element={<YLCIndex pathLang="he" />} />
-          {ARTICLE_LANGS.map((lang) => (
-            <Route key={lang} path={articleListPath(lang)} element={<YLCArticles lang={lang} />} />
-          ))}
-          {ARTICLE_PAGES.map(({ path, slug, lang }) => (
-            <Route key={path} path={path} element={<YLCArticle slug={slug} lang={lang} />} />
+          {["", "/ru", "/he", "/articles", "/articles/:slug", "/ru/articles", "/ru/articles/:slug"].map((path) => (
+            <Route key={path} path={`/yourlangcoach${path}`} element={<MovedToYuston />} />
           ))}
           <Route path="/yourlangcoach/terms" element={<YLCTerms />} />
           <Route path="/yourlangcoach/privacy" element={<YLCPrivacy />} />

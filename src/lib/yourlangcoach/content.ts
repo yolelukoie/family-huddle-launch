@@ -12,6 +12,7 @@ export const ANDROID_URL =
 export const IPHONE_URL = "https://apps.apple.com/app/id6765670414";
 export const SUPPORT_EMAIL = "support@familyhuddletasks.com";
 export const SITE_URL = "https://familyhuddletasks.com";
+export const YUSTON_URL = "https://yuston.app";
 
 export const HERO = {
   title: "Yuston — learn a language in a way that actually fits you",

@@ -1,23 +1,20 @@
 import { useEffect } from "react";
 import { ensureYlcFonts } from "@/lib/yourlangcoach/fonts";
 import { Link } from "react-router-dom";
-import { findArticleListPath } from "@/lib/yourlangcoach/articles";
 import { SUPPORT_EMAIL } from "@/lib/yourlangcoach/content";
 import { useYlcLang } from "@/lib/yourlangcoach/i18n";
 import ylcLogo from "@/assets/yuston-icon.png";
 
-/** showArticles (the landing): a link to the article list, where the language has articles. */
-const YLCFooter = ({ home = "/yourlangcoach", showArticles }: { home?: string; showArticles?: boolean }) => {
-  const { t, lang } = useYlcLang();
+const YLCFooter = () => {
+  const { t } = useYlcLang();
   useEffect(ensureYlcFonts, []);
-  const articles = showArticles ? findArticleListPath(lang) : undefined;
 
   return (
     <footer className="ylc-footer border-t border-border mt-16">
       <div className="container mx-auto px-4 sm:px-6 py-12">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
           <div>
-            <Link to={home} className="flex items-center gap-2.5 mb-3">
+            <Link to="/yourlangcoach" className="flex items-center gap-2.5 mb-3">
               <img
                 src={ylcLogo}
                 alt="Yuston logo"
@@ -63,11 +60,6 @@ const YLCFooter = ({ home = "/yourlangcoach", showArticles }: { home?: string; s
             >
               {t.footer.deleteAccount}
             </Link>
-            {articles && (
-              <Link to={articles} className="text-[hsl(var(--ylc-ink-2))] hover:text-foreground transition-colors">
-                {t.nav.articles}
-              </Link>
-            )}
           </nav>
         </div>
 
