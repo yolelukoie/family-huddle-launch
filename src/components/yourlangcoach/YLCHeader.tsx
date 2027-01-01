@@ -15,7 +15,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import ylcLogo from "@/assets/yuston-icon.png";
 
-const YLCHeader = () => {
+/** landing: set on pages other than the landing, so the logo and the section links lead to it. */
+const YLCHeader = ({ landing }: { landing?: string }) => {
   const { t } = useYlcLang();
   useEffect(ensureYlcFonts, []);
   const storeUrl = visitorStoreUrl();
@@ -23,7 +24,7 @@ const YLCHeader = () => {
   return (
     <header className="ylc-header sticky top-0 z-50 backdrop-blur-md">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-        <Link to="/yourlangcoach" className="flex shrink-0 items-center gap-2 sm:gap-3 group">
+        <Link to={landing ?? "/yourlangcoach"} className="flex shrink-0 items-center gap-2 sm:gap-3 group">
           <img
             src={ylcLogo}
             alt="Yuston logo"
@@ -35,13 +36,13 @@ const YLCHeader = () => {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          <a href="#how-it-works" className="hover:text-foreground transition-colors">
+          <a href={`${landing ?? ""}#how-it-works`} className="hover:text-foreground transition-colors">
             {t.nav.howItWorks}
           </a>
-          <a href="#features" className="hover:text-foreground transition-colors">
+          <a href={`${landing ?? ""}#features`} className="hover:text-foreground transition-colors">
             {t.nav.features}
           </a>
-          <a href="#pricing" className="hover:text-foreground transition-colors">
+          <a href={`${landing ?? ""}#pricing`} className="hover:text-foreground transition-colors">
             {t.nav.pricing}
           </a>
         </nav>

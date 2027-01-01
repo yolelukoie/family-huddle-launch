@@ -27,6 +27,8 @@ import YLCTeacherPartnerJoin from "./pages/yourlangcoach/TeacherPartnerJoin";
 import YLCTeacherReferral from "./pages/yourlangcoach/TeacherReferral";
 import YLCTeacherStudentReferral from "./pages/yourlangcoach/TeacherStudentReferral";
 import YLCDiscountReferral from "./pages/yourlangcoach/DiscountReferral";
+import YLCArticle from "./pages/yourlangcoach/Article";
+import { ARTICLE_PAGES } from "./lib/yourlangcoach/articles";
 
 const queryClient = new QueryClient();
 
@@ -49,6 +51,9 @@ const App = () => (
           <Route path="/yourlangcoach" element={<YLCIndex />} />
           <Route path="/yourlangcoach/ru" element={<YLCIndex pathLang="ru" />} />
           <Route path="/yourlangcoach/he" element={<YLCIndex pathLang="he" />} />
+          {ARTICLE_PAGES.map(({ path, slug, lang }) => (
+            <Route key={path} path={path} element={<YLCArticle slug={slug} lang={lang} />} />
+          ))}
           <Route path="/yourlangcoach/terms" element={<YLCTerms />} />
           <Route path="/yourlangcoach/privacy" element={<YLCPrivacy />} />
           <Route path="/yourlangcoach/refund" element={<YLCRefund />} />

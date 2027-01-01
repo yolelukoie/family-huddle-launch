@@ -31,7 +31,7 @@ const YourLangCoachContent = () => {
         <YLCFinalCta />
         <FamilyHuddlePromo />
       </main>
-      <YLCFooter />
+      <YLCFooter showArticles />
     </div>
   );
 };
@@ -57,11 +57,16 @@ const YourLangCoachIndex = ({ pathLang }: { pathLang?: YlcLang }) => {
   }, [pathLang]);
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    // An address with a section (#pricing, as the article's header links have) opens at that section
+    const section = document.getElementById(window.location.hash.slice(1));
+    const toStart = () => (section ? section.scrollIntoView?.() : window.scrollTo(0, 0));
+    if (!section) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+    toStart();
 
-    const frame = window.requestAnimationFrame(() => window.scrollTo(0, 0));
+    const frame = window.requestAnimationFrame(toStart);
     return () => window.cancelAnimationFrame(frame);
   }, []);
 

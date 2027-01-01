@@ -467,6 +467,110 @@ html[data-ylc-theme="dark"] .ylc-theme {
   margin: 1.5rem 0;
 }
 
+/* Articles: the legal pages' prose, sized for long reading */
+.ylc-article {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.ylc-article h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.ylc-article h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.ylc-article p {
+  margin-bottom: 1.15rem;
+}
+/* The byline */
+.ylc-article h1 + p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+.ylc-article table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.ylc-article th,
+.ylc-article td {
+  padding: 0.75rem 0;
+  padding-inline-end: 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  text-align: start;
+  vertical-align: top;
+}
+.ylc-article thead th {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.ylc-article tbody th {
+  width: 26%;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+/* Phones: each row is a card, each cell under its column's name; nothing scrolls sideways */
+@media (max-width: 639px) {
+  .ylc-article table,
+  .ylc-article tbody,
+  .ylc-article tr,
+  .ylc-article th,
+  .ylc-article td {
+    display: block;
+  }
+  .ylc-article thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ylc-article tbody tr {
+    margin-bottom: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+  }
+  .ylc-article tbody th,
+  .ylc-article td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .ylc-article tbody th {
+    font-size: 1.0625rem;
+  }
+  .ylc-article td {
+    margin-top: 0.625rem;
+  }
+  .ylc-article td::before {
+    content: attr(data-label);
+    display: block;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+@media (min-width: 640px) {
+  .ylc-article h1 {
+    font-size: 2.75rem;
+  }
+}
+
 /* Inputs in YLC theme */
 .ylc-theme input,
 .ylc-theme textarea {

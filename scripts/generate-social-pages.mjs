@@ -1,6 +1,6 @@
 // scripts/generate-social-pages.mjs
-// Post-build: generates social-preview HTML pages under dist/ for Yuston routes, the landing's text in
-// each language, and sitemap.xml.
+// Post-build: generates social-preview HTML pages under dist/ for Yuston routes, the text of the landing
+// in each language and of the articles, and sitemap.xml.
 // Run automatically via the "build" npm script; can also be re-run standalone.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
@@ -91,10 +91,10 @@ function escHtml(s) {
 }
 
 /**
- * Render the landing in each language with the app's own components (src/lib/yourlangcoach/prerender.ts),
- * bundled for Node by Vite so the image addresses match the site build.
+ * Render the landing in each language and the articles with the app's own components
+ * (src/lib/yourlangcoach/prerender.ts), bundled for Node by Vite so the image addresses match the site build.
  */
-async function renderLandings() {
+async function renderPages() {
   const { build } = await import('vite');
   const outDir = join(ROOT, 'dist-ssr');
   await build({
@@ -102,11 +102,16 @@ async function renderLandings() {
     logLevel: 'warn',
     build: { ssr: 'src/lib/yourlangcoach/prerender.ts', outDir, emptyOutDir: true, copyPublicDir: false },
   });
-  const { renderLandingPages } = await import(pathToFileURL(join(outDir, 'prerender.js')).href);
-  const landings = renderLandingPages();
+  const { renderLandingPages, renderArticlePages } = await import(pathToFileURL(join(outDir, 'prerender.js')).href);
+  const rendered = { landings: renderLandingPages(), articles: renderArticlePages() };
   rmSync(outDir, { recursive: true, force: true });
-  return landings;
+  return rendered;
 }
+
+// The same text React shows. Crawlers without JavaScript read it; for people it stays hidden until
+// React replaces it, so nobody sees the wrong language or the wrong store button first.
+const prerendered = (html) =>
+  `<div id="ylc-prerender">${html}</div><script>document.getElementById('ylc-prerender').hidden=true</script>`;
 
 /** PAGES plus the landing's languages: their text, <html lang/dir> and hreflang links to each other. */
 export function withLandings(landings) {
@@ -120,18 +125,27 @@ export function withLandings(landings) {
     lang,
     dir,
     alternates,
-    // The same text React shows. Crawlers without JavaScript read it; for people it stays hidden until
-    // React replaces it, so nobody sees the wrong language or the wrong store button first.
-    bodyHtml: `<div id="ylc-prerender">${html}</div><script>document.getElementById('ylc-prerender').hidden=true</script>`,
+    bodyHtml: prerendered(html),
   }));
   return [...pages, ...PAGES.filter((page) => page !== english)];
 }
 
-export function buildSitemap() {
+/** One page per article and language; prerender.ts supplies its hreflang links and structured data. */
+export function withArticles(articles) {
+  return articles.map(({ html, ...article }) => ({
+    ...article,
+    url: `${SITE_URL}${article.path}`,
+    imageAlt: article.title,
+    ogType: 'article',
+    bodyHtml: prerendered(html),
+  }));
+}
+
+export function buildSitemap(articlePaths = []) {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...SITEMAP_PATHS.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
+    ...[...SITEMAP_PATHS, ...articlePaths].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`),
     '</urlset>',
     '',
   ].join('\n');
@@ -168,7 +182,8 @@ export function transformHtml(template, page) {
       ({ hreflang, href }) => `<link rel="alternate" hreflang="${hreflang}" href="${escHtml(href)}" />`,
     ),
     `<meta property="og:site_name" content="Yuston" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${page.ogType ?? 'website'}" />`,
+    ...(page.published ? [`<meta property="article:published_time" content="${page.published}" />`] : []),
     `<meta property="og:url" content="${eUrl}" />`,
     `<meta property="og:title" content="${eTitle}" />`,
     `<meta property="og:description" content="${eDesc}" />`,
@@ -182,10 +197,15 @@ export function transformHtml(template, page) {
     `<meta name="twitter:title" content="${eTitle}" />`,
     `<meta name="twitter:description" content="${eDesc}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    // "<" escaped so no text in the data can close the script
+    ...(page.jsonLd ?? []).map(
+      (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
+    ),
   ];
 
   const block = lines.join('\n  ');
-  html = html.replace('</head>', `  ${block}\n</head>`);
+  // Replacer functions: "$" in the page's own text must stay as written
+  html = html.replace('</head>', () => `  ${block}\n</head>`);
   if (page.lang) html = html.replace(/<html lang="[^"]*">/, `<html lang="${page.lang}" dir="${page.dir}">`);
   // A replacer function: "$" in the page text must stay as written
   if (page.bodyHtml) html = html.replace('<div id="root"></div>', () => `<div id="root">${page.bodyHtml}</div>`);
@@ -282,7 +302,10 @@ async function main() {
   const writtenFiles = [];
   let failed = false;
 
-  for (const page of withLandings(await renderLandings())) {
+  const { landings, articles } = await renderPages();
+  const sitemapPaths = [...SITEMAP_PATHS, ...articles.map((article) => article.path)];
+
+  for (const page of [...withLandings(landings), ...withArticles(articles)]) {
     const generated = transformHtml(template, page);
     if (page.bodyHtml && !generated.includes(page.bodyHtml)) {
       console.error(`[generate-social-pages] FAIL: page text not inserted for ${page.path}`);
@@ -309,9 +332,9 @@ async function main() {
     }
   }
 
-  writeFileSync(join(DIST, 'sitemap.xml'), buildSitemap(), 'utf8');
+  writeFileSync(join(DIST, 'sitemap.xml'), buildSitemap(articles.map((article) => article.path)), 'utf8');
   console.log('[generate-social-pages] wrote sitemap.xml');
-  for (const path of SITEMAP_PATHS) {
+  for (const path of sitemapPaths) {
     if (!existsSync(join(DIST, path === '/' ? 'index.html' : `${path}.html`))) {
       console.error(`[generate-social-pages] FAIL: sitemap lists ${path}, but dist has no page for it`);
       failed = true;
