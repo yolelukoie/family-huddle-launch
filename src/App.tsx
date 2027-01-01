@@ -47,6 +47,8 @@ const App = () => (
           <Route path="/auth/reset" element={<ResetPassword />} />
           <Route path="/auth/app-link-test" element={<AppLinkTest />} />
           <Route path="/yourlangcoach" element={<YLCIndex />} />
+          <Route path="/yourlangcoach/ru" element={<YLCIndex pathLang="ru" />} />
+          <Route path="/yourlangcoach/he" element={<YLCIndex pathLang="he" />} />
           <Route path="/yourlangcoach/terms" element={<YLCTerms />} />
           <Route path="/yourlangcoach/privacy" element={<YLCPrivacy />} />
           <Route path="/yourlangcoach/refund" element={<YLCRefund />} />

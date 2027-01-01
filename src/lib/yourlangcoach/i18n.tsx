@@ -612,12 +612,25 @@ export const browserYlcLang = (): YlcLang => {
   return primary === "he" || primary === "iw" ? "he" : "en";
 };
 
-// Language order: ?lang= in the address, then the visitor's stored choice, then defaultLang.
-export const YlcLangProvider = ({ children, defaultLang = "en" }: { children: ReactNode; defaultLang?: YlcLang }) => {
-  const [lang, setLangState] = useState<YlcLang>(() => {
+// Language order: pathLang (a language address such as /yourlangcoach/ru), then ?lang= in the address,
+// then the visitor's stored choice, then defaultLang. onPick lets a language address follow the switcher.
+export const YlcLangProvider = ({
+  children,
+  defaultLang = "en",
+  pathLang,
+  onPick,
+}: {
+  children: ReactNode;
+  defaultLang?: YlcLang;
+  pathLang?: YlcLang;
+  onPick?: (lang: YlcLang) => void;
+}) => {
+  const [chosen, setLangState] = useState<YlcLang>(() => {
+    if (pathLang) return pathLang;
     if (typeof window === "undefined") return defaultLang;
     return urlLang() ?? storedLang() ?? defaultLang;
   });
+  const lang = pathLang ?? chosen;
 
   const setLang = useCallback((next: YlcLang) => {
     setLangState(next);
@@ -632,7 +645,8 @@ export const YlcLangProvider = ({ children, defaultLang = "en" }: { children: Re
       url.searchParams.delete("lang");
       window.history.replaceState(window.history.state, "", url);
     }
-  }, []);
+    onPick?.(next);
+  }, [onPick]);
 
   const dir = lang === "he" ? "rtl" : "ltr";
 

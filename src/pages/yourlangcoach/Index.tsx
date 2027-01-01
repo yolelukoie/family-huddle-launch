@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import YLCHeader from "@/components/yourlangcoach/YLCHeader";
 import YLCFooter from "@/components/yourlangcoach/YLCFooter";
 import YLCHero from "@/components/yourlangcoach/YLCHero";
@@ -8,7 +9,9 @@ import YLCFinalCta from "@/components/yourlangcoach/YLCFinalCta";
 import YLCFeatures from "@/components/yourlangcoach/YLCFeatures";
 import YLCPricing from "@/components/yourlangcoach/YLCPricing";
 import FamilyHuddlePromo from "@/components/yourlangcoach/FamilyHuddlePromo";
-import { YlcLangProvider, browserYlcLang, useYlcLang } from "@/lib/yourlangcoach/i18n";
+import { YLC_LANGS, YlcLangProvider, browserYlcLang, useYlcLang, type YlcLang } from "@/lib/yourlangcoach/i18n";
+import { SITE_URL } from "@/lib/yourlangcoach/content";
+import { landingMeta, landingPath } from "@/lib/yourlangcoach/landingMeta";
 
 const META_DESCRIPTION =
   "Yuston turns the words you meet in real life into language you can actually use: save a word in one tap, review it with spaced repetition, and practice it with AI.";
@@ -33,7 +36,26 @@ const YourLangCoachContent = () => {
   );
 };
 
-const YourLangCoachIndex = () => {
+/** pathLang is set on the language addresses (/yourlangcoach/ru, /he); without it the browser decides. */
+const YourLangCoachIndex = ({ pathLang }: { pathLang?: YlcLang }) => {
+  const navigate = useNavigate();
+  const { search, hash } = useLocation();
+
+  // On a language address the switcher moves to the picked language's address
+  const goToLang = (next: YlcLang) => {
+    const query = new URLSearchParams(search);
+    query.delete("lang");
+    navigate({ pathname: landingPath(next), search: query.toString(), hash }, { replace: true });
+  };
+
+  // The static /ru and /he pages carry <html dir>: keep it true there and drop it on leaving
+  useEffect(() => {
+    if (!pathLang) return;
+    const root = document.documentElement;
+    root.dir = YLC_LANGS.find((option) => option.code === pathLang)!.dir;
+    return () => root.removeAttribute("dir");
+  }, [pathLang]);
+
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
@@ -44,7 +66,10 @@ const YourLangCoachIndex = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "Yuston — Learn words. Use them in conversation.";
+    const own = pathLang && pathLang !== "en" ? landingMeta(pathLang) : null;
+    const description = own?.description ?? META_DESCRIPTION;
+    const url = `${SITE_URL}${landingPath(pathLang ?? "en")}`;
+    document.title = own?.title ?? "Yuston — Learn words. Use them in conversation.";
     const setMeta = (name: string, content: string, attr: "name" | "property" = "name") => {
       let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
       if (!el) {
@@ -54,22 +79,29 @@ const YourLangCoachIndex = () => {
       }
       el.content = content;
     };
-    setMeta("description", META_DESCRIPTION);
+    setMeta("description", description);
     setMeta("og:title", document.title, "property");
-    setMeta("og:description", META_DESCRIPTION, "property");
+    setMeta("og:description", description, "property");
     setMeta("og:type", "website", "property");
     setMeta("og:site_name", "Yuston", "property");
-    setMeta("og:url", "https://huddle-together-site.lovable.app/yourlangcoach", "property");
+    setMeta("og:url", url, "property");
     setMeta("twitter:title", document.title);
-    setMeta("twitter:description", META_DESCRIPTION);
+    setMeta("twitter:description", description);
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = url;
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     const touchIcon = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
     if (icon) icon.href = "/yourlangcoach/favicon.png";
     if (touchIcon) touchIcon.href = "/yourlangcoach/apple-touch-icon.png";
-  }, []);
+  }, [pathLang]);
 
   return (
-    <YlcLangProvider defaultLang={browserYlcLang()}>
+    <YlcLangProvider defaultLang={browserYlcLang()} pathLang={pathLang} onPick={pathLang ? goToLang : undefined}>
       <YourLangCoachContent />
     </YlcLangProvider>
   );

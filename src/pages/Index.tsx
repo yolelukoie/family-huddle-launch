@@ -17,7 +17,7 @@ const Index = () => {
       ['meta[property="og:title"]', document.title],
       ['meta[property="og:description"]', description],
       ['meta[property="og:site_name"]', "Family Huddle"],
-      ['meta[property="og:url"]', "https://huddle-together-site.lovable.app/"],
+      ['meta[property="og:url"]', "https://familyhuddletasks.com/"],
       ['meta[name="twitter:title"]', document.title],
       ['meta[name="twitter:description"]', description],
       ['meta[name="application-name"]', "Family Huddle"],
